@@ -32,25 +32,35 @@ const copy = {
       ".partner-heading .eyebrow": ["Featured partner universities"],
       ".partner-heading h3": ["Explore courses by university"],
       ".partner-heading > p:first-of-type": [
-        "Open a featured university to see the study areas shown here. We can help you compare what fits your circumstances.",
+        "Open a partner university to see its current courses. We can help you compare what fits your circumstances.",
       ],
       ".course-note": [
         "Course titles, awards, locations and intakes change. Ask us to verify the current undergraduate and postgraduate options before you apply.",
       ],
       ".partner-enquiry": ["Ask about a university"],
       ".partner-courses h4": [
-        "Study areas shown",
-        "Study areas shown",
-        "Study areas shown",
-        "Study areas shown",
-        "Study areas shown",
+        "Undergraduate degrees",
+        "Postgraduate – Master’s degrees",
+        "Undergraduate degrees",
+        "Higher National Diplomas (HND)",
+        "Postgraduate – Master’s degrees",
+        "Undergraduate degrees",
+        "Postgraduate – Master’s degrees",
+        "Study areas",
+        "Undergraduate degrees",
+        "Postgraduate – Master’s degrees",
+        "Higher National Diplomas (HND)",
+        "Certificate of Higher Education (Cert HE)",
+        "Certificate of Higher Education (Cert HE)",
       ],
       ".partner-meta": [
         "London · 2 days per week · September, January, May",
-        "London, Birmingham, Manchester, Leeds · 2 days per week · September, January, May",
-        "London · 2 days per week · September, January, May",
+        "London, Birmingham, Manchester, Leeds · 2 days per week · September, October, January, February, June",
+        "London · 2 days per week · September 2026, January 2027, May 2027",
         "London · 2 days per week · September, February, June",
         "London · 2 days per week · September, January, May",
+        "London, Birmingham, Manchester · January, June, October",
+        "London, Birmingham, Manchester · February, September, November",
       ],
       ".facilities-intro p": [
         "Returning to education? Changing career? Starting university for the first time? We’ll help you understand your options and find a course that fits your experience, circumstances and goals.",
@@ -210,25 +220,35 @@ const copy = {
       ".partner-heading .eyebrow": ["Università partner in evidenza"],
       ".partner-heading h3": ["Esplora i corsi per università"],
       ".partner-heading > p:first-of-type": [
-        "Apri un’università in evidenza per vedere le aree di studio mostrate qui. Ti aiutiamo a confrontare le opzioni adatte alla tua situazione.",
+        "Apri un’università partner per vedere i corsi attuali. Ti aiutiamo a confrontare le opzioni adatte alla tua situazione.",
       ],
       ".course-note": [
         "Titoli, qualifiche, sedi e date di inizio possono cambiare. Chiedici di verificare le opzioni aggiornate per i corsi di laurea e post-laurea prima di candidarti.",
       ],
       ".partner-enquiry": ["Chiedi informazioni su un’università"],
       ".partner-courses h4": [
-        "Aree di studio mostrate",
-        "Aree di studio mostrate",
-        "Aree di studio mostrate",
-        "Aree di studio mostrate",
-        "Aree di studio mostrate",
+        "Corsi di laurea",
+        "Post-laurea – Master",
+        "Corsi di laurea",
+        "Higher National Diploma (HND)",
+        "Post-laurea – Master",
+        "Corsi di laurea",
+        "Post-laurea – Master",
+        "Aree di studio",
+        "Corsi di laurea",
+        "Post-laurea – Master",
+        "Higher National Diploma (HND)",
+        "Certificate of Higher Education (Cert HE)",
+        "Certificate of Higher Education (Cert HE)",
       ],
       ".partner-meta": [
         "Londra · 2 giorni a settimana · settembre, gennaio, maggio",
-        "Londra, Birmingham, Manchester, Leeds · 2 giorni a settimana · settembre, gennaio, maggio",
-        "Londra · 2 giorni a settimana · settembre, gennaio, maggio",
+        "Londra, Birmingham, Manchester, Leeds · 2 giorni a settimana · settembre, ottobre, gennaio, febbraio, giugno",
+        "Londra · 2 giorni a settimana · settembre 2026, gennaio 2027, maggio 2027",
         "Londra · 2 giorni a settimana · settembre, febbraio, giugno",
         "Londra · 2 giorni a settimana · settembre, gennaio, maggio",
+        "Londra, Birmingham, Manchester · gennaio, giugno, ottobre",
+        "Londra, Birmingham, Manchester · febbraio, settembre, novembre",
       ],
       ".facilities-intro p": [
         "Vuoi tornare a studiare? Cambiare carriera? Iniziare l’università per la prima volta? Ti aiutiamo a capire le opzioni e trovare un corso adatto alla tua esperienza, situazione e ai tuoi obiettivi.",
@@ -658,11 +678,11 @@ function updateDetailsLabels() {
   document.querySelectorAll(".partner-item").forEach((details) => {
     const label = details.querySelector(".partner-toggle");
     if (language === "it")
-      label.textContent = details.open ? "Nascondi aree" : "Vedi aree";
+      label.textContent = details.open ? "Nascondi corsi" : "Vedi corsi";
     else
       label.textContent = details.open
-        ? "Hide study areas"
-        : "View study areas";
+        ? "Hide courses"
+        : "View courses";
   });
 }
 document

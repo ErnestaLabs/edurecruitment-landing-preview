@@ -1,0 +1,321 @@
+{
+  "_note": "Partner university catalogue 2026/27, from the client's course lists (15 Nov). Edit here, then run: python3 scripts/build-universities.py",
+  "universities": [
+    {
+      "slug": "aru",
+      "name": "Anglia Ruskin University (ARU London)",
+      "shortName": "ARU London",
+      "logo": "public/logos/universities/aru.svg",
+      "logoAlt": {
+        "en": "Anglia Ruskin University London logo",
+        "it": "Logo di Anglia Ruskin University London"
+      },
+      "locations": [
+        "London"
+      ],
+      "attendance": "2 days per week",
+      "intakes": [
+        "September",
+        "January",
+        "May"
+      ],
+      "groups": [
+        {
+          "type": "undergraduate",
+          "courses": [
+            "BSc (Hons) Business and Financial Management",
+            "BSc (Hons) Business and Human Resource Management",
+            "BSc (Hons) Business and Law",
+            "BSc (Hons) Business and Tourism Management",
+            "BSc (Hons) Business, Hospitality and Events Management",
+            "BSc (Hons) Digital Marketing and Management",
+            "BSc (Hons) International Business Management",
+            "BSc (Hons) Finance and Accounting",
+            "BSc (Hons) Health and Social Care",
+            "BSc (Hons) Healthcare Leadership",
+            "LLB (Hons) Law",
+            "LLB (Hons) Law with International Relations"
+          ]
+        },
+        {
+          "type": "postgraduate",
+          "courses": [
+            "Master of Business Administration (MBA) – International",
+            "MBA – Health and Social Care",
+            "MSc Accounting and Financial Management",
+            "MSc International Hospitality and Tourism Management",
+            "MSc International Marketing",
+            "MSc International Project Management",
+            "Master of Public Health (MPH)",
+            "LLM International Law"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "gbs",
+      "name": "Global Banking School (GBS)",
+      "shortName": "GBS",
+      "logo": "public/logos/universities/gbs.svg",
+      "logoAlt": {
+        "en": "Global Banking School logo",
+        "it": "Logo di Global Banking School"
+      },
+      "locations": [
+        "London",
+        "Birmingham",
+        "Manchester",
+        "Leeds"
+      ],
+      "attendance": "2 days per week",
+      "intakes": [
+        "September",
+        "October",
+        "January",
+        "February",
+        "June"
+      ],
+      "groups": [
+        {
+          "type": "undergraduate",
+          "courses": [
+            "BA (Hons) Global Business (Business Management)",
+            "BA (Hons) Global Business (Business Management) with Foundation Year",
+            "BA (Hons) Global Business and Entrepreneurship with Foundation Year",
+            "BSc (Hons) Business and Tourism Management",
+            "BSc (Hons) Accounting and Financial Management",
+            "BA (Hons) Business and Management – Level 6 Top-Up / Progression Route",
+            "BSc (Hons) Health, Wellbeing and Social Care with Foundation Year",
+            "BSc (Hons) Health, Wellbeing and Social Care – Level 6 Direct Entry",
+            "BSc (Hons) Computing with Foundation Year",
+            "BSc (Hons) Construction Management with Foundation Year",
+            "BSc (Hons) Construction Management – Level 6 Top-Up",
+            "BSc (Hons) Psychology with Counselling with Foundation Year",
+            "BSc (Hons) Project Management with Foundation Year"
+          ]
+        },
+        {
+          "type": "hnd",
+          "courses": [
+            "HND in Business",
+            "HND in Health and Social Care Practice",
+            "HND in Digital Technologies for England (Cyber Security)",
+            "HND in Construction Management for England (Construction Design and Build Technician)"
+          ]
+        },
+        {
+          "type": "postgraduate",
+          "courses": [
+            "MSc Global Business",
+            "MSc Project Management",
+            "MSc Counselling and Psychotherapy"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "uclan",
+      "name": "University of Central Lancashire (UCLan)",
+      "shortName": "UCLan London",
+      "logo": "public/logos/universities/uclan.svg",
+      "logoAlt": {
+        "en": "University of Central Lancashire logo",
+        "it": "Logo della University of Central Lancashire"
+      },
+      "locations": [
+        "London"
+      ],
+      "attendance": "2 days per week",
+      "intakes": [
+        "September 2026",
+        "January 2027",
+        "May 2027"
+      ],
+      "groups": [
+        {
+          "type": "undergraduate",
+          "courses": [
+            "BSc (Hons) International Business Management",
+            "BSc (Hons) Business and Marketing",
+            "BSc (Hons) Business and Data Analytics",
+            "BSc (Hons) Computing",
+            "BSc (Hons) Cyber Security with Artificial Intelligence",
+            "BSc (Hons) Health and Social Care",
+            "BSc (Hons) Public Health",
+            "BSc (Hons) Mental Health and Wellbeing",
+            "BSc (Hons) Psychology"
+          ]
+        },
+        {
+          "type": "postgraduate",
+          "courses": [
+            "MSc Public Health and Community Wellbeing",
+            "MSc Psychology"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "lsc",
+      "name": "London School of Commerce",
+      "shortName": "LSC",
+      "logo": "public/logos/universities/lsc.png",
+      "logoSize": [
+        1397,
+        935
+      ],
+      "logoAlt": {
+        "en": "London School of Commerce logo",
+        "it": "Logo della London School of Commerce"
+      },
+      "locations": [
+        "London"
+      ],
+      "attendance": "2 days per week",
+      "intakes": [
+        "September",
+        "February",
+        "June"
+      ],
+      "groups": [
+        {
+          "type": "studyAreas",
+          "courses": [
+            "Accounting",
+            "Business Studies",
+            "Computer Science",
+            "Hospitality Management",
+            "Information Technology",
+            "Management",
+            "MBA",
+            "Public Health"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "regent",
+      "name": "Regent College London",
+      "shortName": "Regent College",
+      "logo": "public/logos/universities/regent.svg",
+      "logoAlt": {
+        "en": "Regent College London logo",
+        "it": "Logo del Regent College London"
+      },
+      "locations": [
+        "London"
+      ],
+      "attendance": "2 days per week",
+      "intakes": [
+        "September",
+        "January",
+        "May"
+      ],
+      "groups": [
+        {
+          "type": "undergraduate",
+          "courses": [
+            "BSc (Hons) Business Management",
+            "BSc (Hons) Business Management with Foundation Year",
+            "BSc (Hons) Business Management (Top-up)",
+            "BSc (Hons) Health and Social Care",
+            "BSc (Hons) Health and Social Care with Foundation Year",
+            "BSc (Hons) Health and Social Care (Top-up)",
+            "BSc (Hons) Computer Science",
+            "BSc (Hons) Computer Science with Foundation Year",
+            "BSc (Hons) Computing",
+            "BSc (Hons) Software Engineering",
+            "BSc (Hons) Software Engineering with Foundation Year",
+            "BEng (Hons) Electrical and Electronic Engineering",
+            "BEng (Hons) Electrical and Electronic Engineering with Foundation Year",
+            "BEng (Hons) Mechanical Engineering",
+            "LLB (Hons) Law",
+            "LLB (Hons) Law with Foundation Year"
+          ]
+        },
+        {
+          "type": "postgraduate",
+          "courses": [
+            "MSc International Management",
+            "MSc International Management (Online)",
+            "MBA Business Administration",
+            "MBA Business Administration (Online)",
+            "LLM International Business Law",
+            "MSc Social Care, Health and Wellbeing",
+            "MSc Software Engineering"
+          ]
+        },
+        {
+          "type": "hnd",
+          "courses": [
+            "Pearson BTEC HND in Business (Management)",
+            "HND in Digital Technologies",
+            "HND in Engineering"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "suffolk",
+      "name": "University of Suffolk",
+      "shortName": "Suffolk",
+      "logo": "public/logos/universities/suffolk.svg",
+      "locations": [
+        "London",
+        "Birmingham",
+        "Manchester"
+      ],
+      "attendance": null,
+      "intakes": [
+        "January",
+        "June",
+        "October"
+      ],
+      "groups": [
+        {
+          "type": "certhe",
+          "courses": [
+            "Cert HE Business with Foundation Year",
+            "Cert HE Business Year 1 (Level 4)",
+            "Cert HE Healthcare with Foundation Year",
+            "Cert HE Healthcare Year 1 (Level 4)"
+          ]
+        }
+      ],
+      "logoAlt": {
+        "en": "University of Suffolk logo",
+        "it": "Logo della University of Suffolk"
+      }
+    },
+    {
+      "slug": "cccu",
+      "name": "Canterbury Christ Church University",
+      "shortName": "CCCU",
+      "logo": "public/logos/universities/cccu.svg",
+      "locations": [
+        "London",
+        "Birmingham",
+        "Manchester"
+      ],
+      "attendance": null,
+      "intakes": [
+        "February",
+        "September",
+        "November"
+      ],
+      "groups": [
+        {
+          "type": "certhe",
+          "courses": [
+            "Cert HE Business with Foundation Year",
+            "Cert HE Healthcare with Foundation Year"
+          ]
+        }
+      ],
+      "logoAlt": {
+        "en": "Canterbury Christ Church University logo",
+        "it": "Logo della Canterbury Christ Church University"
+      }
+    }
+  ]
+}
