@@ -1,17 +1,24 @@
-// Cloudflare Worker: serves the static landing page (assets binding) and handles POST /api/lead.
-// Lead enquiries are written to the existing EduRecruitment Airtable Leads table
-// (same field ids as the Next.js contact form). Secrets live in Worker secrets only:
-//   wrangler secret put AIRTABLE_TOKEN | AIRTABLE_BASE_ID | AIRTABLE_LEADS_TABLE_ID
+// Cloudflare Worker: serves the EduRecruitment landing page and handles POST /api/lead.
+// Lead enquiries are written to the Leads table of the client's Airtable CRM.
+//
+// Configuration (Worker settings -> Variables and Secrets):
+//   AIRTABLE_TOKEN           secret: Airtable token with data.records:write on the base
+//   AIRTABLE_BASE_ID         the client's CRM base
+//   AIRTABLE_LEADS_TABLE_ID  its Leads table
+// Static files come from the ASSETS binding when deployed with wrangler.
+// Deployed without assets, they are read from the public GitHub repo at the
+// commit in SOURCE_REF (SOURCE_REPO = owner/name) and cached at the edge.
 
+// Field ids of the Leads table in the client's CRM base (appn0Ta3JGTpYJQhG).
 const FIELDS = {
-  name: "fldr8bcFX6sJQNFt4",
-  email: "fldUg9EZQwiDge1xw",
-  phone: "fld6TUpwo5KG3Ej2T",
-  notes: "fldAjcRwFbugICx6f",
-  source: "fldRGFuZ4iPMerzPc",
-  status: "fldKJPH5um6UoeRwl",
-  dateFirstContacted: "fldlhjpImv79q0Mwi",
-  createdViaForm: "fldHxI1DXa5AVW0qS",
+  name: "fldocyn9dAKuyelBa",
+  email: "fldSU3QitGXrirntb",
+  phone: "fld9k0VQwwfJlcoxB",
+  notes: "fldOo4JUkBrA3bqnI",
+  source: "fldrXAM2fY7HJUYoI",
+  status: "fldXgSNgMO6AtM8LG",
+  dateFirstContacted: "fldXctlYHmfbUlVbB",
+  createdViaForm: "fld25GAND15YQYmpv",
 };
 
 const clean = (value, max) =>
@@ -102,13 +109,61 @@ async function handleLead(request, env) {
   }
 }
 
+// Only the public site is served from the repository, never config or tooling.
+const PUBLIC_PATH = /^\/(?:index\.html|styles\.css|script\.js|public\/[A-Za-z0-9._\/ %-]+)$/;
+const CONTENT_TYPES = {
+  html: "text/html; charset=utf-8",
+  css: "text/css; charset=utf-8",
+  js: "text/javascript; charset=utf-8",
+  svg: "image/svg+xml",
+  png: "image/png",
+  jpg: "image/jpeg",
+  jpeg: "image/jpeg",
+  webp: "image/webp",
+  mp4: "video/mp4",
+};
+
+async function serveFromRepo(request, env, ctx) {
+  if (request.method !== "GET" && request.method !== "HEAD") {
+    return new Response("Method not allowed", { status: 405, headers: { Allow: "GET, HEAD" } });
+  }
+  const url = new URL(request.url);
+  const path = url.pathname === "/" ? "/index.html" : url.pathname;
+  if (!PUBLIC_PATH.test(path) || path.includes("..")) {
+    return new Response("Not found", { status: 404 });
+  }
+  const cache = caches.default;
+  const cacheKey = new Request(`${url.origin}${path}?ref=${env.SOURCE_REF}`);
+  let response = await cache.match(cacheKey);
+  if (!response) {
+    const upstream = await fetch(
+      `https://raw.githubusercontent.com/${env.SOURCE_REPO}/${env.SOURCE_REF}${path}`,
+    );
+    if (!upstream.ok) {
+      return new Response("Not found", { status: upstream.status === 404 ? 404 : 502 });
+    }
+    const ext = path.split(".").pop().toLowerCase();
+    const isPage = ext === "html";
+    response = new Response(upstream.body, {
+      headers: {
+        "content-type": CONTENT_TYPES[ext] || "application/octet-stream",
+        "cache-control": isPage ? "public, max-age=300" : "public, max-age=86400",
+        "x-content-type-options": "nosniff",
+      },
+    });
+    ctx.waitUntil(cache.put(cacheKey, response.clone()));
+  }
+  return request.method === "HEAD" ? new Response(null, response) : response;
+}
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === "/api/lead") return handleLead(request, env);
     if (url.pathname === "/about") {
       return Response.redirect(`${url.origin}/#about-preview`, 302);
     }
-    return env.ASSETS.fetch(request);
+    if (env.ASSETS) return env.ASSETS.fetch(request);
+    return serveFromRepo(request, env, ctx);
   },
 };
