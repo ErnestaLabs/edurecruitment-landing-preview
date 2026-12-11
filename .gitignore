@@ -1,3 +1,4 @@
 .impeccable/
-
 .vercel
+.wrangler/
+node_modules/

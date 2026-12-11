@@ -1,0 +1,22 @@
+# Not part of the public site
+.git
+.gitignore
+.assetsignore
+.impeccable
+.vercel
+.wrangler
+node_modules
+worker.js
+wrangler.jsonc
+vercel.json
+README.md
+# Source photos and old hero videos kept in the repo but not served
+public/video
+public/images/5289.jpg
+public/images/5290.jpg
+public/images/5291.jpg
+public/images/5292.jpg
+public/images/Andrea.jpg
+public/images/PHOTO-2026-08-02-13-08-18.jpg
+public/images/Razvan Rosca.png
+public/images/Riccardo Minniti.jpg

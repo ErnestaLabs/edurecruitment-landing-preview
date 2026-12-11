@@ -1,0 +1,15 @@
+{
+  // EduRecruitment landing page: static assets + POST /api/lead -> Airtable Leads.
+  // Secrets (set in the Cloudflare dashboard or with `wrangler secret put`):
+  //   AIRTABLE_TOKEN, AIRTABLE_BASE_ID, AIRTABLE_LEADS_TABLE_ID
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "edurecruitment",
+  "main": "worker.js",
+  "compatibility_date": "2026-11-04",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/about"]
+  },
+  "observability": { "enabled": true }
+}
