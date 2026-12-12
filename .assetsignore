@@ -1,0 +1,14 @@
+worker.js
+wrangler.jsonc
+wrangler.client.jsonc
+preview-server.cjs
+start-preview.cmd
+api
+node_modules
+.vercel
+.vercelignore
+vercel.json
+.wrangler
+.assetsignore
+.dev.vars
+.gitignore

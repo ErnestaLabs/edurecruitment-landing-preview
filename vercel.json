@@ -1,11 +1,17 @@
 {
   "outputDirectory": ".",
-  "cleanUrls": true,
+  "cleanUrls": false,
   "redirects": [
     {
       "source": "/about",
       "destination": "/#about-preview",
       "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/index.html"
     }
   ]
 }

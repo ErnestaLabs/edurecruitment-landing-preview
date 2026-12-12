@@ -1,0 +1,22 @@
+// Production deploy to the client's Cloudflare account (Vmeducationrecruitment@outlook.com's Account).
+//   npx wrangler deploy -c wrangler.client.jsonc
+// Secrets (set once, per Worker): AIRTABLE_TOKEN, AIRTABLE_BASE_ID, AIRTABLE_LEADS_TABLE_ID, AIRTABLE_FIELD_IDS
+//   npx wrangler secret put AIRTABLE_TOKEN -c wrangler.client.jsonc
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "edurecruitment",
+  "account_id": "d8abd59acbfb0ceb4b3721ef87be47d5",
+  "main": "worker.js",
+  "compatibility_date": "2026-11-04",
+  "observability": { "enabled": true },
+  "workers_dev": true,
+  "routes": [
+    { "pattern": "edurecruitment.co.uk", "custom_domain": true },
+    { "pattern": "www.edurecruitment.co.uk", "custom_domain": true }
+  ],
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*", "/about"]
+  }
+}
